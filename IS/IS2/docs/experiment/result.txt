@@ -1,0 +1,62 @@
+=== READ COMMITTED: две транзакции одновременно создают CAR «Лада» мощностью 120
+--- транзакция A:
+0
+--- транзакция B:
+0
+--- итог: зарегистрированных «Лада» в БД: 2
+
+=== REPEATABLE READ: две транзакции одновременно создают CAR «Лада» мощностью 120
+--- транзакция A:
+0
+--- транзакция B:
+0
+--- итог: зарегистрированных «Лада» в БД: 2
+
+=== SERIALIZABLE: две транзакции одновременно создают CAR «Лада» мощностью 120
+--- транзакция A:
+0
+--- транзакция B:
+0
+psql:session.sql:11: ERROR:  could not serialize access due to read/write dependencies among transactions
+DETAIL:  Reason code: Canceled on identification as a pivot, during commit attempt.
+HINT:  The transaction might succeed if retried.
+--- итог: зарегистрированных «Лада» в БД: 1
+
+=== READ COMMITTED: две транзакции одновременно ставят CAR в точку (50; 50)
+--- транзакция A:
+0
+--- транзакция B:
+0
+--- итог: CAR в точке (50; 50): 2
+
+=== SERIALIZABLE: две транзакции одновременно ставят CAR в точку (50; 50)
+--- транзакция A:
+0
+--- транзакция B:
+0
+psql:parking.sql:7: ERROR:  could not serialize access due to read/write dependencies among transactions
+DETAIL:  Reason code: Canceled on identification as a pivot, during write.
+HINT:  The transaction might succeed if retried.
+--- итог: CAR в точке (50; 50): 1
+
+=== READ COMMITTED без версии (ЛР1): два администратора меняют объект #1
+--- администратор A:
+обновлено, enginepower=200
+--- администратор B:
+обновлено, enginepower=300
+--- итог: enginepower=300 — изменения A молча потеряны
+
+=== READ COMMITTED: два администратора меняют объект #1 (оба видели версию 1)
+--- администратор A (UPDATE ... WHERE version = 1):
+обновлено, новая версия 2
+--- администратор B:
+(0 строк обновлено: версия устарела -> OptimisticLockException -> 409)
+--- итог: enginepower=200, version=2
+
+=== SERIALIZABLE: два администратора меняют объект #1 (оба видели версию 1)
+--- администратор A (UPDATE ... WHERE version = 1):
+обновлено, новая версия 2
+--- администратор B:
+psql:update.sql:4: ERROR:  could not serialize access due to concurrent update
+--- итог: enginepower=200, version=2
+

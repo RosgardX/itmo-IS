@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>IS2 - Импорт</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="narrow wide">
+    <h1>Импорт объектов</h1>
+
+    <section class="op">
+        <h2>Загрузить YAML-файл</h2>
+        <p class="muted">
+            Файл добавляется целиком в одной транзакции: если хотя бы одна запись некорректна или нарушает
+            ограничения уникальности, не создаётся ни один объект.
+            <a href="examples/vehicles.yaml" download>Пример файла</a>
+        </p>
+        <details>
+            <summary>Формат файла</summary>
+            <pre class="format">vehicles:
+  - name: Tesla Model S        # строка, не пустая
+    type: CAR                  # CAR | SUBMARINE | BICYCLE | HOVERBOARD
+    enginePower: 300           # целое &gt; 0
+    numberOfWheels: 4          # целое &gt; 0
+    capacity: 5                # целое &gt; 0
+    distanceTravelled: 1200.5  # число &gt; 0, поле можно не указывать
+    fuelConsumption: 15        # целое &gt; 0
+    fuelType: ELECTRICITY      # ELECTRICITY | DIESEL | ANTIMATTER
+    coordinates:               # вложенный объект в той же записи
+      x: 10.5                  # число &gt; -415
+      y: 20                    # число &le; 663</pre>
+            <p class="muted">Правила уникальности: у CAR и SUBMARINE с мощностью больше 50 имя уникально среди всех
+                таких машин (без учёта регистра и лишних пробелов); в одной точке (x, y) — не больше одной CAR и
+                одной SUBMARINE.</p>
+        </details>
+        <form id="uploadForm" class="op-row">
+            <input id="file" type="file" accept=".yaml,.yml,application/yaml,text/yaml" required>
+            <button type="submit" class="primary" id="uploadBtn">Импортировать</button>
+        </form>
+        <p id="uploadResult" class="success"></p>
+        <ul id="uploadErrors" class="errors"></ul>
+    </section>
+
+    <h2 id="historyTitle">История импорта</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID операции</th><th>Статус</th><th>Пользователь</th><th>Добавлено объектов</th>
+                <th>Файл</th><th>Начало</th><th>Окончание</th><th>Сообщение</th>
+            </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+        </table>
+    </div>
+    <div class="pager">
+        <button id="prev">&larr;</button>
+        <span id="pageInfo"></span>
+        <button id="next">&rarr;</button>
+        <span class="muted" id="totalInfo"></span>
+    </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/imports.js"></script>
+</body>
+</html>

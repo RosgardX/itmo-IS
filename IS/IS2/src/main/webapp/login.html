@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход - IS2</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="login-page">
+    <form id="loginForm" class="card login-card">
+        <h1>Вход в систему</h1>
+        <p class="muted">Пароль не нужен: введите имя и выберите роль. Администратор видит историю импорта всех пользователей, обычный пользователь — только свою.</p>
+        <div class="form-grid">
+            <label for="username">Имя пользователя</label>
+            <input id="username" name="username" required maxlength="50"  autocomplete="username" placeholder="например, ivan">
+
+            <label for="role">Роль</label>
+            <select id="role" name="role">
+                <option value="USER">Пользователь (USER)</option>
+                <option value="ADMIN">Администратор (ADMIN)</option>
+            </select>
+        </div>
+        <ul id="loginErrors" class="errors"></ul>
+        <div class="actions">
+            <button type="submit" class="primary">Войти</button>
+        </div>
+    </form>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
