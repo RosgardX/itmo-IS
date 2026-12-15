@@ -1,0 +1,34 @@
+# Пример файла импорта для ЛР2 (формат YAML).
+# Каждый элемент списка vehicles — один объект Vehicle; координаты задаются в той же записи.
+# id, creationDate и version не указываются: их генерирует система.
+vehicles:
+  - name: Tesla Model S
+    type: CAR
+    enginePower: 300
+    numberOfWheels: 4
+    capacity: 5
+    distanceTravelled: 1200.5
+    fuelConsumption: 15
+    fuelType: ELECTRICITY
+    coordinates:
+      x: 10.5
+      y: 20
+
+  - name: Наутилус
+    type: SUBMARINE
+    enginePower: 5000
+    numberOfWheels: 1
+    capacity: 40
+    fuelConsumption: 900
+    fuelType: ANTIMATTER
+    coordinates: { x: -100, y: 663 }
+
+  # велосипеды не регистрируются: имя может совпадать с чем угодно
+  - name: Tesla Model S
+    type: BICYCLE
+    enginePower: 1
+    numberOfWheels: 2
+    capacity: 1
+    fuelConsumption: 1
+    fuelType: ELECTRICITY
+    coordinates: { x: 10.5, y: 20 }
